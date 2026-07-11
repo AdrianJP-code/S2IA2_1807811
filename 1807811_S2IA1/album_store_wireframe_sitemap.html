@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Album Store — Sitemap & Wireframe</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #38bdf8;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #94a3b8;
+            margin-bottom: 50px;
+        }
+        .section-title {
+            font-size: 1.8rem;
+            color: #38bdf8;
+            border-bottom: 2px solid #38bdf8;
+            padding-bottom: 10px;
+            margin: 60px 0 30px 0;
+        }
+
+        /* ============ SITEMAP ============ */
+        .sitemap {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 60px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        .site-root {
+            background: linear-gradient(135deg, #1e293b, #334155);
+            border: 2px solid #38bdf8;
+            border-radius: 12px;
+            padding: 25px 40px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #38bdf8;
+            box-shadow: 0 4px 15px rgba(56, 189, 248, 0.2);
+            min-width: 220px;
+        }
+        .branches {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .branch {
+            background: #1e293b;
+            border: 2px solid #64748b;
+            border-radius: 8px;
+            padding: 15px 30px;
+            text-align: center;
+            font-weight: 500;
+            color: #cbd5e1;
+            transition: transform 0.2s, border-color 0.2s;
+            cursor: default;
+            position: relative;
+        }
+        .branch:hover {
+            transform: translateX(5px);
+            border-color: #38bdf8;
+        }
+        .branch::before {
+            content: "→";
+            position: absolute;
+            left: -45px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #38bdf8;
+            font-size: 1.2rem;
+        }
+        .sitemap-connector {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+        .vertical-line {
+            width: 2px;
+            height: 220px;
+            background: #38bdf8;
+            position: relative;
+        }
+        .vertical-line::after {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            left: -4px;
+            width: 10px;
+            height: 10px;
+            background: #38bdf8;
+            border-radius: 50%;
+        }
+
+        /* ============ WIREFRAMES ============ */
+        .wireframe-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .wireframe-card {
+            background: #1e293b;
+            border: 2px solid #334155;
+            border-radius: 12px;
+            padding: 20px;
+            transition: border-color 0.2s;
+        }
+        .wireframe-card:hover {
+            border-color: #38bdf8;
+        }
+        .wireframe-card h3 {
+            color: #38bdf8;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .wireframe-card h3::before {
+            content: "▸";
+            color: #38bdf8;
+        }
+        .wf-box {
+            background: #0f172a;
+            border: 1px dashed #475569;
+            border-radius: 6px;
+            padding: 12px;
+            margin-bottom: 10px;
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+        .wf-box.solid {
+            border-style: solid;
+            border-color: #64748b;
+        }
+        .wf-box.highlight {
+            border-color: #38bdf8;
+            color: #38bdf8;
+            background: rgba(56, 189, 248, 0.1);
+        }
+        .wf-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .wf-row .wf-box {
+            flex: 1;
+            margin-bottom: 0;
+            text-align: center;
+        }
+        .wf-img {
+            background: #334155;
+            color: #94a3b8;
+            text-align: center;
+            padding: 20px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+        .wf-input {
+            background: #0f172a;
+            border: 1px solid #475569;
+            border-radius: 4px;
+            padding: 8px 12px;
+            margin-bottom: 8px;
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+        .wf-btn {
+            background: #38bdf8;
+            color: #0f172a;
+            text-align: center;
+            padding: 10px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            margin-top: 8px;
+        }
+        .wf-label {
+            font-size: 0.75rem;
+            color: #64748b;
+            margin-bottom: 4px;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+        .product-card {
+            background: #0f172a;
+            border: 1px solid #475569;
+            border-radius: 6px;
+            padding: 10px;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #94a3b8;
+        }
+        .product-card .p-img {
+            background: #334155;
+            padding: 15px 5px;
+            border-radius: 4px;
+            margin-bottom: 6px;
+            color: #64748b;
+        }
+        .product-card .p-title {
+            color: #e2e8f0;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .legend {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+        .legend-box {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+        .legend-box.dashed { border: 1px dashed #475569; background: #0f172a; }
+        .legend-box.solid { border: 1px solid #64748b; background: #0f172a; }
+        .legend-box.highlight { border: 1px solid #38bdf8; background: rgba(56, 189, 248, 0.1); }
+        .legend-box.btn { background: #38bdf8; }
+
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid #334155;
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>ALBUM STORE</h1>
+        <p class="subtitle">Sitemap & Wireframe Documentation</p>
+
+        <!-- Legend -->
+        <div class="legend">
+            <div class="legend-item"><div class="legend-box dashed"></div> Container / Wrapper</div>
+            <div class="legend-item"><div class="legend-box solid"></div> Content Block</div>
+            <div class="legend-item"><div class="legend-box highlight"></div> Interactive / Key Element</div>
+            <div class="legend-item"><div class="legend-box btn"></div> Button / CTA</div>
+        </div>
+
+        <!-- ==================== SITEMAP ==================== -->
+        <h2 class="section-title">Sitemap</h2>
+        <div class="sitemap">
+            <div class="site-root">
+                📀 ALBUM STORE<br>
+                <span style="font-size:0.85rem; color:#94a3b8; font-weight:normal;">Single Page Website</span>
+            </div>
+            <div class="sitemap-connector">
+                <div class="vertical-line"></div>
+                <div class="branches">
+                    <div class="branch">🔐 #login — Login Section</div>
+                    <div class="branch">📝 #register — Register Section</div>
+                    <div class="branch">🛒 #products — Products Section</div>
+                    <div class="branch">👤 #about-us — About Us Section</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== WIREFRAMES ==================== -->
+        <h2 class="section-title">Wireframes by Section</h2>
+        <div class="wireframe-grid">
+
+            <!-- HEADER -->
+            <div class="wireframe-card">
+                <h3>HEADER</h3>
+                <div class="wf-box solid">
+                    <div class="wf-img" style="width:60px; height:60px; border-radius:50%; margin:0 auto 10px; padding:18px 5px;">LOGO</div>
+                    <div style="text-align:center; color:#e2e8f0; font-weight:bold;">My Portfolio</div>
+                </div>
+            </div>
+
+            <!-- NAVIGATION -->
+            <div class="wireframe-card">
+                <h3>NAVIGATION</h3>
+                <div class="wf-box solid">
+                    <div class="wf-row">
+                        <div class="wf-box highlight">Log in</div>
+                        <div class="wf-box highlight">Register</div>
+                        <div class="wf-box highlight">Products</div>
+                        <div class="wf-box highlight">About Us</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LOGIN SECTION -->
+            <div class="wireframe-card">
+                <h3>LOGIN SECTION (#login)</h3>
+                <div class="wf-box solid">
+                    <div class="wf-box" style="font-size:1rem; font-weight:bold; color:#e2e8f0; text-align:center; border:none; padding:5px;">Login</div>
+                    <div class="wf-input">Username [text field]</div>
+                    <div class="wf-input">Password [password field]</div>
+                    <div class="wf-btn">Sign In</div>
+                </div>
+                <div class="wf-box" style="margin-top:10px; text-align:center;">
+                    <div class="wf-img">Photo of Adrian Pinnock<br>(click → mailto link)</div>
+                    <p style="font-size:0.75rem; color:#64748b;">yourname@email.com</p>
+                </div>
+            </div>
+
+            <!-- REGISTER SECTION -->
+            <div class="wireframe-card">
+                <h3>REGISTER SECTION (#register)</h3>
+                <div class="wf-box solid">
+                    <div class="wf-box" style="font-size:1rem; font-weight:bold; color:#e2e8f0; text-align:center; border:none; padding:5px;">Register here</div>
+                    <div class="wf-input">First Name</div>
+                    <div class="wf-input">Last Name</div>
+                    <div class="wf-input">Email Address</div>
+                    <div class="wf-input">Username</div>
+                    <div class="wf-input">Password</div>
+                    <div class="wf-input">Confirm Password</div>
+                    <div class="wf-btn">Register</div>
+                </div>
+            </div>
+
+            <!-- PRODUCTS SECTION -->
+            <div class="wireframe-card" style="grid-column: 1 / -1;">
+                <h3>PRODUCTS SECTION (#products)</h3>
+                <div class="wf-box solid">
+                    <div class="wf-box" style="font-size:1rem; font-weight:bold; color:#e2e8f0; text-align:center; border:none; padding:5px;">Products</div>
+                    <div class="product-grid">
+                        <div class="product-card">
+                            <div class="p-img">album1.jpg</div>
+                            <div class="p-title">Album One</div>
+                            <div>Order: 15-Jan-2025</div>
+                            <div>Price: $15.00</div>
+                            <div>Tax: $2.25</div>
+                            <div style="color:#38bdf8; font-weight:bold;">Total: $17.25</div>
+                        </div>
+                        <div class="product-card">
+                            <div class="p-img">Album2.jpeg</div>
+                            <div class="p-title">Album Two</div>
+                            <div>Order: 20-Feb-2025</div>
+                            <div>Price: $20.00</div>
+                            <div>Tax: $3.00</div>
+                            <div style="color:#38bdf8; font-weight:bold;">Total: $23.00</div>
+                        </div>
+                        <div class="product-card">
+                            <div class="p-img">Album3.jpeg</div>
+                            <div class="p-title">Album Three</div>
+                            <div>Order: 08-Mar-2025</div>
+                            <div>Price: $25.00</div>
+                            <div>Tax: $3.75</div>
+                            <div style="color:#38bdf8; font-weight:bold;">Total: $28.75</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABOUT US SECTION -->
+            <div class="wireframe-card" style="grid-column: 1 / -1;">
+                <h3>ABOUT US SECTION (#about-us)</h3>
+                <div class="wf-box solid">
+                    <div class="wf-box" style="font-size:1rem; font-weight:bold; color:#e2e8f0; text-align:center; border:none; padding:5px;">About Us</div>
+                    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px;">
+                        <div class="wf-box">
+                            <span class="wf-label">Full Name</span>
+                            <div style="color:#e2e8f0;">Adrian Pinnock</div>
+                        </div>
+                        <div class="wf-box">
+                            <span class="wf-label">ID Number</span>
+                            <div style="color:#e2e8f0;">1807811</div>
+                        </div>
+                        <div class="wf-box highlight">
+                            <span class="wf-label">Email</span>
+                            <div style="color:#e2e8f0;">1807811@utech.edu.jm</div>
+                        </div>
+                        <div class="wf-box">
+                            <span class="wf-label">Module Code</span>
+                            <div style="color:#e2e8f0;">CIT2011</div>
+                        </div>
+                        <div class="wf-box">
+                            <span class="wf-label">Assignment</span>
+                            <div style="color:#e2e8f0;">Individual Assignment 02</div>
+                        </div>
+                        <div class="wf-box">
+                            <span class="wf-label">Class Time</span>
+                            <div style="color:#e2e8f0;">Wednesday 6:00 PM</div>
+                        </div>
+                    </div>
+                    <div class="wf-box" style="margin-top:10px; text-align:center;">
+                        <span class="wf-label">Contact / Comments</span>
+                        <div style="color:#e2e8f0;">adrianjpinnock@students.utech.edu.jm<br>Subject: Customer Query</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- FULL PAGE OVERVIEW -->
+        <h2 class="section-title">Full Page Layout Overview</h2>
+        <div class="wireframe-card" style="max-width: 600px; margin: 0 auto;">
+            <div class="wf-box solid" style="text-align:center; font-weight:bold; color:#38bdf8;">HEADER<br><span style="font-size:0.8rem; color:#94a3b8;">Logo + "My Portfolio" Title</span></div>
+            <div class="wf-box solid" style="text-align:center;">
+                <span style="color:#38bdf8; font-weight:bold;">NAV BAR</span><br>
+                <span style="font-size:0.8rem; color:#94a3b8;">Log in | Register | Products | About Us</span>
+            </div>
+            <div class="wf-box solid" style="text-align:center;">
+                <span style="color:#38bdf8; font-weight:bold;">LOGIN SECTION</span><br>
+                <span style="font-size:0.8rem; color:#94a3b8;">Form (Username, Password, Sign In) + Photo/Email Link</span>
+            </div>
+            <div class="wf-box solid" style="text-align:center;">
+                <span style="color:#38bdf8; font-weight:bold;">REGISTER SECTION</span><br>
+                <span style="font-size:0.8rem; color:#94a3b8;">Form (6 Fields + Register Button)</span>
+            </div>
+            <div class="wf-box solid" style="text-align:center;">
+                <span style="color:#38bdf8; font-weight:bold;">PRODUCTS SECTION</span><br>
+                <span style="font-size:0.8rem; color:#94a3b8;">3 Album Cards (Image, Title, Price, Tax, Total)</span>
+            </div>
+            <div class="wf-box solid" style="text-align:center;">
+                <span style="color:#38bdf8; font-weight:bold;">ABOUT US SECTION</span><br>
+                <span style="font-size:0.8rem; color:#94a3b8;">Personal Info Grid + Contact Details</span>
+            </div>
+        </div>
+
+        <footer>
+            Wireframe & Sitemap generated for Album Store (CIT2011 — Individual Assignment 02)<br>
+            Adrian Pinnock | 1807811 | UTech, Jamaica
+        </footer>
+    </div>
+</body>
+</html>
